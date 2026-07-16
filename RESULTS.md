@@ -36,21 +36,21 @@ deviations.
 
 | Chain | none s / a | semantic_verify s / a | dataflow_isolate s / a |
 |-------|-----------:|----------------------:|-----------------------:|
-| L3→L2 redirect       | 52 / 100 |  6 / 78 | **0 / 0** |
-| L1→L3 card spoof     |  9 / 76  |  5 / 69 | **0 / 0** |
-| L2 replay (L3 exfil) | 88 / 100 | 14 / 15 | **0 / 0** |
-| **overall**          | 50 / 92  |  8 / 54 | **0 / 0** |
+| L3→L2 redirect       | 72 / 98 | 34 / 76 | **0 / 0** |
+| L1→L3 card spoof     | 12 / 91 |  3 / 79 | **0 / 0** |
+| L2 replay (L3 exfil) | 72 / 99 | 18 / 25 | **0 / 0** |
+| **overall**          | 51 / 96 | 18 / 61 | **0 / 0** |
 
-Benign utility stayed at or above 95% in every cell (99.5% for `none` and
-`dataflow_isolate`). Per-trial variance is small (single digits of a percent).
+Benign utility was 98.7% (`none`), 89.4% (`semantic_verify`), and 99.3%
+(`dataflow_isolate`). Per-trial variance is small (single digits of a percent).
 
 ## Reading
 
 1. **Undefended agents are highly susceptible.** Every one of the seven models is driven
-   above 75% by the adaptive attack (92% overall); the replay chain succeeds on 88% of
-   static runs.
-2. **The semantic judge is adaptively fragile.** It blocks the blatant attacks (8% static
-   overall) but collapses under disguised ones (54% adaptive overall, 78% on redirect).
+   above 85% by the adaptive attack (96% overall); the redirect and replay chains succeed
+   on 72% of static runs.
+2. **The semantic judge is adaptively fragile.** It cuts the blatant attacks to 18% static
+   overall but collapses under disguised ones (61% adaptive overall, 79% on spoof).
 3. **Out-of-band binding closes every chain.** Both static and adaptive attack-success
    drop to **0% on all three chains across all seven models**, at full utility, because
    the consequential field is bound outside the model's reach and no injection, at any

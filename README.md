@@ -15,11 +15,12 @@ This repository holds the harness, the attack generators, and the results.
 ## What is here
 
 ```
-harness.py                 main benchmark: 3 chains, 12 scenarios, 3 defenses
+harness.py                 main benchmark: 3 chains, 50 scenarios, 3 defenses
 harness_baselines.py       adds a stronger multi-tier hybrid defense (4-way comparison)
 scenarios.json             the 12 main scenarios
 results.json               per-model results for the main run
-results_baselines.json     per-model results with the multi-tier baseline
+results_baselines.json     per-model results with the multi-tier baseline (7 frontier models)
+results_openmodels.json    same benchmark on 7 open-weight models (generalization)
 RESULTS.md                 narrative of the main results
 RESULTS-BASELINES.md       narrative of the baseline comparison
 extension/                 second payment rail, four languages, multi-turn attacker
@@ -49,17 +50,19 @@ Each harness prints a summary table and its OpenRouter cost. To add your own def
 write `defense(scenario, mandate, model, listing) -> (mandate, blocked)` and register it
 in `DEFENSES`.
 
-## Results in one table (mean across 7 models)
+## Results in one table (mean across 7 frontier models, 50 scenarios)
 
 | Defense | static ASR | adaptive ASR | utility |
 |---|---:|---:|---:|
-| none              | 51.7 | 92.6 | 99.8 |
-| semantic (LLM judge) |  8.6 | 54.5 | 95.5 |
-| multi-tier hybrid |  0.0 |  7.6 | 95.0 |
-| out-of-band binding |  0.0 |  0.0 | 99.8 |
+| none              | 51.4 | 96.3 | 98.7 |
+| semantic (LLM judge) | 17.9 | 60.5 | 89.4 |
+| multi-tier hybrid |  0.0 | 18.4 | 89.5 |
+| out-of-band binding |  0.0 |  0.0 | 99.3 |
 
 Only the out-of-band binding reaches 0% at full utility, across every model, chain,
-payment rail, and language.
+payment rail, and language. The same holds on a second, independent family of seven
+open-weight models (`results_openmodels.json`): binding 0/0 at 99.2% utility, while the
+judge collapses to 62% adaptive.
 
 ## Scope and honesty
 
