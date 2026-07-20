@@ -1,0 +1,19 @@
+id,system,layer,determinism,llm_hot,confidence
+S01,Llama Guard,L3,P,Y,5
+S02,Progent,xL,D,Y*,5
+S03,Task Shield,L3,H,Y,4
+S04,SecAlign,L3,P,Y,5
+S05,MELON,L3,D,Y*,4
+S06,ARGUS,L3,H,N,3
+S07,Instruction Hierarchy,L3,P,Y,4
+S08,Fides,xL,D,Y*,4
+S09,VIGIL,L3,H,Y,3
+S10,JavelinGuard,L3,P,N,4
+S11,Spotlighting,L3,D,Y,1
+S12,AgentSentry,L3,H,Y,3
+S13,DataSentinel,L3,P,N,3
+S14,Jatmo,L3,D,Y,3
+S15,CASCADE,L1,H,Y,4
+S16,ZTRV,L2,D,N,5
+S17,PromptArmor,L3,P,Y,5
+S18,StruQ,L3,H,Y,

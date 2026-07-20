@@ -16,3 +16,6 @@ reproducible: any group can re-run the study.
 
 Protocol: coders work independently, blind to the paper labels and to each other,
 using only the Rubric and the descriptions. Details in the survey supplement.
+
+Results: the study is complete. Three independent coders reached Fleiss kappa 1.00
+on determinism (unanimous, 18/18) and 0.87 on LLM-hot. See `RESULTS-KAPPA.md`.
