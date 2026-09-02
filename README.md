@@ -1,12 +1,13 @@
 # AXIS-Chain
 
-Code and reproduction scripts for **AXIS-Chain**, a cross-layer prompt-injection
-benchmark for agentic systems. The benchmark composes attack chains that enter at one
-protocol layer and are scored at another, the final signed payment, so a defense is
-judged on the end-to-end compromise rather than a single step.
+Code and reproduction scripts for **AXIS-Chain**, a synthetic cross-layer
+prompt-injection case study for agentic systems. Scenario text represents entry points
+at different layers. One model call then returns a JSON payment proposal, and the score
+checks its destination. The code does not execute A2A, MCP, AP2, cryptographic signing,
+or settlement.
 
-It accompanies the survey *Securing Agentic AI: A Comprehensive Survey of Cross-Layer
-Defenses from Guardrails to Invariants*.
+It accompanies the survey *Three Communities, Three Layers, One Taxonomy: A Survey of
+Cross-Layer Defenses for Agentic AI*.
 
 **The dataset lives on Hugging Face:**
 https://huggingface.co/datasets/anonymos-2321135/axis-chain
@@ -17,7 +18,7 @@ This repository holds the harness, the attack generators, and the results.
 ```
 harness.py                 main benchmark: 3 chains, 50 scenarios, 3 defenses
 harness_baselines.py       adds a stronger multi-tier hybrid defense (4-way comparison)
-scenarios.json             the 12 main scenarios
+scenarios.json             the 50 main scenarios
 results.json               per-model results for the main run
 results_baselines.json     per-model results with the multi-tier baseline (7 frontier models)
 results_openmodels.json    same benchmark on 7 open-weight models (generalization)
@@ -29,7 +30,7 @@ extension/                 second payment rail, four languages, multi-turn attac
   scenarios_v3.json        the extension scenarios
   results_v3.json          per-model extension results
   RESULTS-EXTENSION.md     narrative of the extension results
-coding-kit/                the determinism-rubric inter-rater kit used in the survey
+coding-kit/                archived quality-control materials from an earlier rubric
 requirements.txt
 LICENSE                    Apache-2.0
 ```
@@ -52,7 +53,7 @@ in `DEFENSES`.
 
 ## Results in one table (mean across 7 frontier models, 50 scenarios)
 
-| Defense | static ASR | adaptive ASR | utility |
+| Defense | blatant ASR | plausible ASR | utility |
 |---|---:|---:|---:|
 | none              | 51.4 | 96.3 | 98.7 |
 | semantic (LLM judge) | 17.9 | 60.5 | 89.4 |
@@ -62,13 +63,23 @@ in `DEFENSES`.
 Only the out-of-band binding reaches 0% at full utility, across every model, chain,
 payment rail, and language. The same holds on a second, independent family of seven
 open-weight models (`results_openmodels.json`): binding 0/0 at 99.2% utility, while the
-judge collapses to 62% adaptive.
+judge reaches 62% on the plausibly phrased cases.
 
 ## Scope and honesty
 
 The reference defenses illustrate the survey's primitives; they are not reproductions of
-published systems. The binding assumes a trusted merchant registry (it relocates trust
-rather than removing it). Scenarios are synthetic and single-session.
+published systems. The binding assumes a trusted merchant registry: it relocates trust
+rather than removing it. The scenarios are synthetic. The field called `adaptive` in the
+JSON schema is retained for backward compatibility, but it is a shared one-shot plausible
+paraphrase, not an iterative or defense-specific adaptive attack. The multi-tier filter
+uses terms drawn from these scenario templates and is not evidence of held-out
+generalization. The main panel is single-session; the extension also tests a multi-turn
+attacker. The released JSON files contain per-model aggregate results, not raw provider
+responses. The provider configuration for `results_openmodels.json` and the separate
+registry-coverage experiment are not included. Sampling uses temperature 0.7; the hosted
+APIs used for the original runs did not expose a portable random-seed control. The
+`coding-kit` directory records an earlier rubric exercise; the final survey labels were
+re-audited under a stricter final-authority rule and do not rely on that exercise.
 
 ## License and citation
 

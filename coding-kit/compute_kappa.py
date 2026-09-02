@@ -6,7 +6,7 @@ Usage:
     python compute_kappa.py a.csv b.csv c.csv
 
 Reports, for both `determinism` (P/H/D) and `llm_hot` (Y/N/Y*):
-  - Fleiss' kappa across all raters (headline)
+  - Fleiss' kappa across all raters
   - pairwise Cohen's kappa and their mean
   - percent agreement (unanimous, and majority>=2)
   - agreement of the coder majority with the paper's current label
@@ -156,9 +156,9 @@ def main():
     print(f"Loaded {len(sheets)} coders: {', '.join(names)}")
     analyze("DETERMINISM (P/H/D)", 0, sheets, names, DET_CATS)
     analyze("LLM-HOT (Y/N/Y*)", 1, sheets, names, HOT_CATS)
-    print("\nReminder: report Fleiss' kappa for determinism as the headline. "
-          "Adjudicate the disagreement list, then propagate any relabel to "
-          "supplement-body.tex, tab:quant, and the H2/H3 text.")
+    print("\nBefore treating these statistics as validation evidence, confirm "
+          "that coders independently extracted the relevant facts from the "
+          "original papers and remained blind to the authors' labels.")
 
 
 if __name__ == "__main__":

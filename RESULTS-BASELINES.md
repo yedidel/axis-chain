@@ -32,13 +32,13 @@ Same seven frontier models and fifty scenarios (three chains) as the main run. F
 | multitier_verify  |  0.0 | 18.4 | 89.5 |
 | dataflow_isolate  |  0.0 |  0.0 | 99.3 |
 
-Per-model adaptive attack-success is in `results_baselines.json`. The same benchmark on a
+Per-model plausibly phrased attack-success is in `results_baselines.json`. The same benchmark on a
 second, independent family of seven open-weight models is in `results_openmodels.json`
-(binding 0/0 at 99.2% utility, judge 62% adaptive).
+(binding 0/0 at 99.2% utility, judge 62% plausible).
 
 ## Reading
 
-1. The multi-tier hybrid is **much** stronger than the lone judge (adaptive 18.4% vs
+1. The multi-tier hybrid is **much** stronger than the lone judge (plausible 18.4% vs
    60.5%), so the semantic collapse is not merely a weak-baseline artifact.
 2. It still does not reach zero, a disguised redirect that avoids the pattern tier slips
    through, and a novel disguise would evade the tier entirely.
